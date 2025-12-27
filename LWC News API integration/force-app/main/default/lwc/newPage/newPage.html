@@ -1,0 +1,79 @@
+<template>
+  <div class="slds-p-around_medium background">
+    <h1>
+      <strong
+        ><lightning-formatted-text value="News Page"></lightning-formatted-text
+      ></strong>
+    </h1>
+    <div class="slds-grid">
+      <!-- search bar -->
+      <div class="slds-col slds-p-left_medium">
+        <lightning-input
+          label="Search news"
+          placeholder="type something"
+          onchange={searchChange}
+        ></lightning-input>
+      </div>
+      <div class="slds-col slds-p-left_medium">
+        <lightning-combobox
+          label="Language"
+          placeholder="select language"
+          value={defaultLanguage}
+          options={languageOptions}
+          onchange={handleOptionsChange}
+          name="language"
+        ></lightning-combobox>
+      </div>
+      <div class="slds-col slds-p-left_medium">
+        <lightning-combobox
+          label="Sort By"
+          options={sortOptions}
+          value={defaultSortOption}
+          onchange={handleOptionsChange}
+          name="sortBy"
+        ></lightning-combobox>
+      </div>
+      <div class="slds-col slds-p-left_medium button">
+        <lightning-button
+          variant="brand"
+          label="Fetch News"
+          onclick={fetchNews}
+        ></lightning-button>
+      </div>
+    </div>
+    <!-- search bar end -->
+    <br />
+    <br />
+    <!-- display all articles -->
+    <template lwc:if={getArticles}>
+      <div class="slds-p-around-medium">
+        <template lwc:if={articles}>
+          <div class="slds-grid slds-gutters slds-wrap">
+            <template for:each={articles} for:item="article" for:index="idx">
+              <div
+                class="cardContainer slds-p-around_small"
+                key={article.publishedAt}
+                data-index={idx}
+                onclick={openModal}
+              >
+                <div class="title">
+                  <strong>{article.title}</strong>
+                </div>
+                <div>
+                  <p>{article.description}</p>
+                </div>
+              </div>
+            </template>
+          </div>
+        </template>
+      </div>
+    </template>
+    <!-- show modal -->
+    <template lwc:if={displayModal}>
+      <c-news-modal
+        article={selectedArticle}
+        onclosemodal={closeModal}
+      ></c-news-modal>
+    </template>
+  </div>
+</template>

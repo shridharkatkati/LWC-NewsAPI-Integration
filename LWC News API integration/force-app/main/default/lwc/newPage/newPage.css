@@ -1,0 +1,14 @@
+.background {
+  background-color: beige;
+}
+.button {
+  padding-top: 1.5rem;
+}
+.cardContainer {
+  width: 245px;
+  height: 250px;
+  background-color: white;
+  margin-left: 15px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+}
